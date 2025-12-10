@@ -1,0 +1,18 @@
+<div *ngIf="recipe$ | async as recipe" class="detail-container">
+    <div class="detail-header">
+        <img [src]="recipe.image" [alt]="recipe.title" class="detail-image">
+        <h1>{{ recipe.title }}</h1>
+    </div>
+    <div class="detail-content">
+        <p class="description">{{ recipe.description }}</p>
+
+        <h3>Ingredients</h3>
+        <ul class="ingredients-list">
+            <li *ngFor="let ingredient of recipe.ingredients">{{ ingredient }}</li>
+        </ul>
+
+        <div class="actions">
+            <a routerLink="/recipes" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>

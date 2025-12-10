@@ -1,0 +1,41 @@
+<div class="planner-container">
+    <h2>Weekly Meal Planner</h2>
+
+    <div class="planner-controls form-group"
+        style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; border: 1px solid #334155;">
+        <h3>Add a Meal</h3>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <select [(ngModel)]="selectedDay" class="planner-select">
+                <option *ngFor="let day of days" [value]="day">{{ day }}</option>
+            </select>
+            <select [(ngModel)]="selectedType" class="planner-select">
+                <option *ngFor="let type of types" [value]="type">{{ type }}</option>
+            </select>
+            <select [(ngModel)]="selectedRecipeId" class="planner-select" style="flex-grow: 1;">
+                <option value="" disabled>Select Recipe</option>
+                <option *ngFor="let recipe of recipes" [value]="recipe.id">{{ recipe.title }}</option>
+            </select>
+            <button (click)="addPlan()" class="btn btn-primary">Add to Plan</button>
+        </div>
+    </div>
+
+    <div class="planner-grid">
+        <div class="grid-header"></div>
+        <div *ngFor="let type of types" class="grid-header type-header">{{ type }}</div>
+
+        <ng-container *ngFor="let day of days">
+            <div class="grid-day-header">{{ day }}</div>
+            <div *ngFor="let type of types" class="grid-cell">
+                <ng-container *ngIf="getPlan(day, type) as plan; else emptySlot">
+                    <div class="plan-item">
+                        <span class="plan-recipe">{{ getRecipeName(plan.recipeId) }}</span>
+                        <button (click)="removePlan(plan.id)" class="btn-remove">×</button>
+                    </div>
+                </ng-container>
+                <ng-template #emptySlot>
+                    <div class="empty-slot">-</div>
+                </ng-template>
+            </div>
+        </ng-container>
+    </div>
+</div>

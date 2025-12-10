@@ -1,0 +1,78 @@
+{
+  "recipes": [
+    {
+      "id": "1",
+      "title": "Spaghetti Carbonara",
+      "description": "Classic Italian pasta dish with eggs, cheese, pancetta, and black pepper.",
+      "ingredients": [
+        "Spaghetti",
+        "Eggs",
+        "Pecorino Romano",
+        "Pancetta",
+        "Black Pepper"
+      ],
+      "image": "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "2",
+      "title": "Chicken Tikka Masala",
+      "description": "Chunks of roasted marinated chicken in a spiced curry sauce.",
+      "ingredients": [
+        "Chicken",
+        "Yogurt",
+        "Spices",
+        "Tomato Sauce",
+        "Cream"
+      ],
+      "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "123",
+      "role": "admin"
+    },
+    {
+      "id": "2",
+      "username": "user",
+      "password": "123",
+      "role": "user"
+    },
+    {
+      "id": "6532",
+      "username": "testuser",
+      "password": "pass",
+      "role": "user"
+    },
+    {
+      "id": "a73f",
+      "username": "lina",
+      "password": "1234",
+      "role": "user"
+    },
+    {
+      "id": "55af",
+      "username": "lina",
+      "password": "1234",
+      "role": "admin"
+    }
+  ],
+  "mealPlans": [
+    {
+      "id": "38ef",
+      "userId": "6532",
+      "day": "Monday",
+      "type": "Lunch",
+      "recipeId": "1"
+    },
+    {
+      "id": "8f1d",
+      "userId": "a73f",
+      "day": "Wednesday",
+      "type": "Breakfast",
+      "recipeId": "1"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<header class="navbar">
+    <div class="logo">
+        <a routerLink="/">RecipeManager</a>
+    </div>
+    <nav>
+        <a routerLink="/recipes" routerLinkActive="active">Recipes</a>
+        <a *ngIf="authService.currentUser()" routerLink="/planner" routerLinkActive="active">Plan</a>
+        <a *ngIf="authService.currentUser()?.role === 'admin'" routerLink="/admin" routerLinkActive="active">Admin</a>
+    </nav>
+    <div class="auth-actions">
+        <ng-container *ngIf="authService.currentUser(); else loginBtn">
+            <span class="username">Hello, {{ authService.currentUser()?.username }}</span>
+            <button (click)="logout()" class="btn btn-outline">Logout</button>
+        </ng-container>
+        <ng-template #loginBtn>
+            <a routerLink="/login" class="btn btn-primary">Login</a>
+        </ng-template>
+    </div>
+</header>

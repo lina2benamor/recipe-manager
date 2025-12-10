@@ -1,0 +1,19 @@
+<div class="login-container">
+    <h2>Login</h2>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="form-group" style="width: 300px;">
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" formControlName="username" placeholder="Username">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" formControlName="password" placeholder="Password">
+        </div>
+        <div *ngIf="errorMsg()" class="error-msg" style="color: #ef4444; margin-bottom: 1rem;">
+            {{ errorMsg() }}
+        </div>
+        <button type="submit" [disabled]="loginForm.invalid" class="btn btn-primary" style="width: 100%;">Login</button>
+    </form>
+    <p style="margin-top: 1rem; color: #94a3b8;">Don't have an account? <a routerLink="/register"
+            style="color: #6366f1;">Register</a></p>
+</div>

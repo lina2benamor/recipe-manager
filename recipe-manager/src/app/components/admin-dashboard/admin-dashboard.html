@@ -1,0 +1,40 @@
+<div class="admin-container">
+    <h2>Admin Dashboard</h2>
+
+    <div class="add-recipe-section">
+        <h3>Add New Recipe</h3>
+        <form [formGroup]="recipeForm" (ngSubmit)="addRecipe()" class="recipe-form">
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" formControlName="title" placeholder="Recipe Title">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea formControlName="description" placeholder="Description"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Ingredients (comma separated)</label>
+                <input type="text" formControlName="ingredients" placeholder="Pasta, Eggs, Cheese">
+            </div>
+            <div class="form-group">
+                <label>Image Upload</label>
+                <input type="file" (change)="onFileSelected($event)" accept="image/*">
+                <div *ngIf="imageBase64" class="image-preview" style="margin-top: 10px;">
+                    <img [src]="imageBase64"
+                        style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
+                </div>
+            </div>
+            <button type="submit" [disabled]="recipeForm.invalid" class="btn btn-primary">Add Recipe</button>
+        </form>
+    </div>
+
+    <div class="recipe-list-section">
+        <h3>Manage Recipes</h3>
+        <ul>
+            <li *ngFor="let recipe of recipes$ | async" class="recipe-item">
+                <span>{{ recipe.title }}</span>
+                <button (click)="deleteRecipe(recipe.id)" class="btn btn-danger btn-sm">Delete</button>
+            </li>
+        </ul>
+    </div>
+</div>
